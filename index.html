@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Teórico B · Test DGT</title>
-<meta name="description" content="264 preguntas reales del examen teórico del permiso B con la respuesta oficial de la DGT. Tests de 20 preguntas al azar.">
+<meta name="description" content="264 preguntas reales del examen teórico del permiso B con la respuesta oficial de la DGT. Tests de 30 preguntas al azar en 30 minutos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,800&family=Public+Sans:wght@400;500;600&display=swap">
@@ -31,11 +31,16 @@
       <div class="hero-txt">
         <p class="eti">Examen teórico · Permiso B · DGT</p>
         <h1><span id="n-total">264</span> preguntas reales del examen teórico.</h1>
-        <p class="sub">Cada pregunta trae la respuesta que da la propia DGT. Haz tests de 20 preguntas al azar o repásalas todas, una a una.</p>
+        <p class="sub">Cada pregunta trae la respuesta que da la propia DGT. Haz tests como el examen real, 30 preguntas al azar en 30 minutos, o repásalas todas una a una.</p>
         <div class="acciones">
-          <a class="btn btn-pri" href="#test"><i data-lucide="play"></i>Empezar test de 20</a>
+          <a class="btn btn-pri" href="#test"><i data-lucide="play"></i>Empezar test</a>
           <a class="btn" href="#repasar"><i data-lucide="list-checks"></i>Repasar todas</a>
         </div>
+        <label class="interruptor">
+          <input type="checkbox" id="corregir">
+          <span class="pista" aria-hidden="true"></span>
+          <span><b>Corregir al responder</b><small>Desactivado, las respuestas se ven al terminar, como en el examen.</small></span>
+        </label>
       </div>
       <figure class="hero-foto">
         <img src="img/a3-madrid.jpg" alt="Autovía A-3 a su paso por Madrid, con varios carriles y coches" width="1280" height="960">
@@ -44,19 +49,25 @@
     </div>
 
     <ul class="datos">
-      <li><i data-lucide="shuffle"></i><div><b>20 al azar</b><span>Cada test es distinto, sacado de las 264.</span></div></li>
+      <li><i data-lucide="shuffle"></i><div><b>30 preguntas, 30 minutos</b><span>Cada test es distinto, sacado al azar de las 264.</span></div></li>
       <li><i data-lucide="badge-check"></i><div><b>Respuesta oficial</b><span>De los test de la revista de la DGT, 2022 a 2026.</span></div></li>
-      <li><i data-lucide="target"></i><div><b>90 % para aprobar</b><span>Como en el examen real: máximo 2 fallos de 20.</span></div></li>
+      <li><i data-lucide="target"></i><div><b>Máximo 3 fallos</b><span>Como en el examen real: 27 aciertos para aprobar.</span></div></li>
     </ul>
   </section>
 
   <!-- TEST -->
   <section id="vista-test" class="vista" hidden>
     <div class="test-cab">
-      <p class="eti" id="t-num">Pregunta 1 de 20</p>
-      <p class="marcador" id="t-marc">0 bien · 0 mal</p>
+      <div>
+        <p class="eti" id="t-num">Pregunta 1 de 30</p>
+        <p class="modo" id="t-modo"></p>
+      </div>
+      <div class="cab-dcha">
+        <p class="marcador" id="t-marc"></p>
+        <p class="reloj" id="t-reloj" aria-label="Tiempo restante">30:00</p>
+      </div>
     </div>
-    <ol class="progreso" id="t-prog" aria-hidden="true"></ol>
+    <ol class="progreso" id="t-prog" title="Ir a una pregunta"></ol>
 
     <article class="pregunta" id="t-preg">
       <figure class="p-img" id="t-imgbox"><img id="t-img" alt=""></figure>
@@ -66,8 +77,12 @@
         <p class="detalle" id="t-det" hidden></p>
         <div class="p-pie">
           <span class="origen" id="t-origen"></span>
-          <button class="btn btn-pri" id="t-sig" hidden>Siguiente<i data-lucide="arrow-right"></i></button>
+          <div class="nav-preg">
+            <button class="btn" id="t-ant"><i data-lucide="arrow-left"></i>Anterior</button>
+            <button class="btn btn-pri" id="t-sig">Siguiente<i data-lucide="arrow-right"></i></button>
+          </div>
         </div>
+        <p class="aviso-t" id="t-aviso" hidden></p>
       </div>
     </article>
 
