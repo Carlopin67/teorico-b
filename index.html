@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teórico B · Test DGT</title>
+<meta name="description" content="264 preguntas reales del examen teórico del permiso B con la respuesta oficial de la DGT. Tests de 20 preguntas al azar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,800&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estilos.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b5cad'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="marca" href="#inicio"><span class="placa">B</span>Teórico B</a>
+    <nav>
+      <a href="#test">Test</a>
+      <a href="#repasar">Repasar</a>
+      <a href="#fuentes">Fuentes</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- INICIO -->
+  <section id="vista-inicio" class="vista">
+    <div class="hero">
+      <div class="hero-txt">
+        <p class="eti">Examen teórico · Permiso B · DGT</p>
+        <h1><span id="n-total">264</span> preguntas reales del examen teórico.</h1>
+        <p class="sub">Cada pregunta trae la respuesta que da la propia DGT. Haz tests de 20 preguntas al azar o repásalas todas, una a una.</p>
+        <div class="acciones">
+          <a class="btn btn-pri" href="#test"><i data-lucide="play"></i>Empezar test de 20</a>
+          <a class="btn" href="#repasar"><i data-lucide="list-checks"></i>Repasar todas</a>
+        </div>
+      </div>
+      <figure class="hero-foto">
+        <img src="img/a3-madrid.jpg" alt="Autovía A-3 a su paso por Madrid, con varios carriles y coches" width="1280" height="960">
+        <figcaption>A-3, carretera de Valencia, Madrid</figcaption>
+      </figure>
+    </div>
+
+    <ul class="datos">
+      <li><i data-lucide="shuffle"></i><div><b>20 al azar</b><span>Cada test es distinto, sacado de las 264.</span></div></li>
+      <li><i data-lucide="badge-check"></i><div><b>Respuesta oficial</b><span>De los test de la revista de la DGT, 2022 a 2026.</span></div></li>
+      <li><i data-lucide="target"></i><div><b>90 % para aprobar</b><span>Como en el examen real: máximo 2 fallos de 20.</span></div></li>
+    </ul>
+  </section>
+
+  <!-- TEST -->
+  <section id="vista-test" class="vista" hidden>
+    <div class="test-cab">
+      <p class="eti" id="t-num">Pregunta 1 de 20</p>
+      <p class="marcador" id="t-marc">0 bien · 0 mal</p>
+    </div>
+    <ol class="progreso" id="t-prog" aria-hidden="true"></ol>
+
+    <article class="pregunta" id="t-preg">
+      <figure class="p-img" id="t-imgbox"><img id="t-img" alt=""></figure>
+      <div class="p-cuerpo">
+        <h2 id="t-enun"></h2>
+        <div class="opciones" id="t-opts"></div>
+        <p class="detalle" id="t-det" hidden></p>
+        <div class="p-pie">
+          <span class="origen" id="t-origen"></span>
+          <button class="btn btn-pri" id="t-sig" hidden>Siguiente<i data-lucide="arrow-right"></i></button>
+        </div>
+      </div>
+    </article>
+
+    <div class="resultado" id="t-res" hidden>
+      <p class="eti">Resultado</p>
+      <h2 id="r-tit"></h2>
+      <p class="r-sub" id="r-sub"></p>
+      <div class="acciones">
+        <button class="btn btn-pri" id="r-otro"><i data-lucide="rotate-ccw"></i>Hacer otro test</button>
+        <a class="btn" href="#inicio">Volver al inicio</a>
+      </div>
+      <div id="r-fallos"></div>
+    </div>
+  </section>
+
+  <!-- REPASAR -->
+  <section id="vista-repasar" class="vista" hidden>
+    <div class="rep-cab">
+      <div>
+        <p class="eti">Repasar</p>
+        <h2 class="h2">Todas las preguntas</h2>
+      </div>
+      <label class="buscar">
+        <i data-lucide="search"></i>
+        <input id="buscar" type="search" placeholder="Buscar: glorieta, alcohol, túnel…" autocomplete="off">
+      </label>
+    </div>
+    <p class="rep-n" id="rep-n"></p>
+    <div class="lista" id="lista"></div>
+  </section>
+</main>
+
+<footer id="fuentes" class="pie">
+  <div class="pie-in">
+    <div>
+      <b>Fuentes</b>
+      <p>Preguntas, respuestas e imágenes: test de la revista <em>Tráfico y Seguridad Vial</em> de la Dirección General de Tráfico, números 262 a 279 (junio 2022 a octubre 2026), en <a href="https://revista.dgt.es/es/test/" target="_blank" rel="noopener">revista.dgt.es/es/test</a>.</p>
+    </div>
+    <div>
+      <b>Examen real</b>
+      <p>30 preguntas en 30 minutos; se aprueba con 3 fallos como máximo. Es el mismo examen en Madrid y en el resto de España. Más información en <a href="https://www.dgt.es/nuestros-servicios/permisos-de-conducir/obtener-un-nuevo-permiso-de-conducir/index.html" target="_blank" rel="noopener">dgt.es</a>.</p>
+    </div>
+    <div>
+      <b>Foto</b>
+      <p>A-3 en Madrid, de <a href="https://commons.wikimedia.org/wiki/File:Madrid_-_La_Carretera_de_Valencia_(A-3)_desde_la_calle_de_la_Fuente_Carrantona_(entre_Puente_de_Vallecas_y_Moratalaz).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, dominio público (CC0).</p>
+    </div>
+  </div>
+  <p class="aviso">Web de estudio no oficial. No está hecha ni avalada por la DGT.</p>
+</footer>
+
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
