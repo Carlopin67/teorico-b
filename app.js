@@ -7,6 +7,8 @@ const iconos = () => window.lucide && lucide.createIcons();
 let modoCorregir = false;
 const corregirAlMomento = () => modoCorregir;
 
+/* Procedencia: revista de la DGT (con número) o simulador oficial de examen */
+const origen = p => p.n ? `Revista DGT nº ${p.n}${p.f ? ` · ${p.f}` : ``}` : p.f;
 function barajar(a){ a = [...a]; for (let i = a.length - 1; i > 0; i--){ const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 /* Preferencia guardada en este navegador */
@@ -39,6 +41,7 @@ function nuevoTest(){
   modoCorregir = $('#corregir').checked;
   test = barajar(P).slice(0, N); pos = 0;
   resp = Array(N).fill(null); corregidas = Array(N).fill(false); terminado = false;
+  delete $('#t-sig').dataset.aviso; $('#t-aviso').hidden = true;
   $('#t-res').hidden = true; $('#t-preg').hidden = false;
   $('.test-cab').hidden = false; $('#t-prog').hidden = false;
   $('#t-modo').textContent = corregirAlMomento() ? 'Corrección al responder' : 'Corrección al final';
@@ -75,7 +78,7 @@ function pintarPregunta(){
   if (ver && p.d) $('#t-det').textContent = p.d;
   $('#t-ant').hidden = pos === 0;
   $('#t-sig').innerHTML = (pos === N - 1 ? 'Terminar test' : 'Siguiente') + '<i data-lucide="arrow-right"></i>';
-  $('#t-origen').textContent = `Revista DGT nº ${p.n} · ${p.f}`;
+  $('#t-origen').textContent = origen(p);
   pintarProgreso(); iconos();
 }
 
@@ -140,7 +143,7 @@ function pintarLista(){
         <ol>${p.o.map((t, i) => `<li class="${i === p.a ? 'ok' : ''}"><b>${LETRAS[i]}.</b><span>${esc(t)}</span></li>`).join('')}</ol>
         <button class="ver">Ver respuesta</button>
         ${p.d ? `<p class="detalle" hidden>${esc(p.d)}</p>` : ''}
-        <small>Revista DGT nº ${p.n} · ${esc(p.f)}</small>
+        <small>${esc(origen(p))}</small>
       </div>
     </article>`).join('');
 }
@@ -154,6 +157,6 @@ let tBus; $('#buscar').addEventListener('input', () => { clearTimeout(tBus); tBu
 
 /* ---------- Arranque ---------- */
 fetch('preguntas.json').then(r => r.json()).then(d => {
-  P = d; $('#n-total').textContent = P.length;
+  P = d; document.querySelectorAll('.n-total').forEach(e => e.textContent = P.length);
   addEventListener('hashchange', mostrar); mostrar(); iconos();
 });
